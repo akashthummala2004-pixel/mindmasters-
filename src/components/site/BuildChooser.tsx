@@ -8,6 +8,7 @@ type Project = {
   name: string;
   url: string;
   displayUrl: string;
+  status?: "Active" | "Work in Progress";
   category: string;
   whatWeBuilt: string;
   keyFeatures: string[];
@@ -54,6 +55,7 @@ const projects: Project[] = [
     name: "PackUrBag",
     url: "https://packurbag.in",
     displayUrl: "packurbag.in",
+    status: "Work in Progress",
     category: "Travel & Tourism Platform",
     whatWeBuilt:
       "A travel booking and vacation packages platform enabling users to explore destinations, curate custom itineraries, and book tour experiences online.",
@@ -64,11 +66,27 @@ const projects: Project[] = [
     tagColor: "text-[#74f5ff] bg-[#74f5ff]/10 border-[#74f5ff]/25",
     objectPosition: "center 0%",
   },
+  {
+    id: "voicemate-coldcalling",
+    name: "VoiceMate",
+    url: "https://coldcalling.in",
+    displayUrl: "coldcalling.in",
+    status: "Work in Progress",
+    category: "AI Voice Assistant",
+    whatWeBuilt:
+      "A real-time multilingual AI voice assistant supporting natural hands-free speech across Telugu, Hindi, Tamil, English, and 20+ languages directly in the browser.",
+    keyFeatures: ["Auto Language Detection", "8 Expressive Voices", "Hands-Free Mode", "Instant Interruption"],
+    technologies: ["Web Audio API", "Streaming TTS", "Multilingual AI", "Speech Recognition", "Real-Time Voice"],
+    image: "/packurbag-ui.jpg",
+    alt: "VoiceMate AI Voice Assistant Preview",
+    tagColor: "text-[color:var(--brand)] bg-[color:var(--brand)]/10 border-[color:var(--brand)]/25",
+    objectPosition: "center 0%",
+  },
 ];
 
 export function BuildChooser() {
   return (
-    <section id="initialize" className="relative section-y container-x bg-[#06070b] overflow-hidden">
+    <section id="initialize" className="relative section-y container-x bg-[#06070b]">
       {/* Background Ambient Glow */}
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[50vw] max-w-[1000px] bg-[radial-gradient(ellipse_at_center,rgba(91,140,255,0.08),transparent_70%)] blur-[120px]" />
@@ -88,7 +106,7 @@ export function BuildChooser() {
           initial="hidden"
           whileInView="show"
           viewport={smoothViewport}
-          className="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-stretch"
+          className="mt-10 sm:mt-14 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch"
         >
           {projects.map((project) => (
             <motion.div
@@ -104,10 +122,17 @@ export function BuildChooser() {
                     <Globe className="w-3.5 h-3.5 text-[color:var(--brand)]" />
                     <span>https://{project.displayUrl}</span>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10.5px] font-medium text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 backdrop-blur-md">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                    Active
-                  </span>
+                  {project.status === "Work in Progress" ? (
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10.5px] font-medium text-amber-400 bg-amber-500/10 border border-amber-500/20 backdrop-blur-md">
+                      <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+                      Work in Progress
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10.5px] font-medium text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 backdrop-blur-md">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      Active
+                    </span>
+                  )}
                 </div>
 
                 {/* Project Details */}

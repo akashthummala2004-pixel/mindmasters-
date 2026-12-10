@@ -16,6 +16,7 @@ import { Route as AiMlSolutionsRouteImport } from './routes/ai-ml-solutions'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CustomSoftwareDevelopmentRouteImport } from './routes/custom-software-development'
 import { Route as MobileAppDevelopmentRouteImport } from './routes/mobile-app-development'
+import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as SaasDevelopmentRouteImport } from './routes/saas-development'
 import { Route as ScheduleRouteImport } from './routes/schedule'
 import { Route as WebApplicationDevelopmentRouteImport } from './routes/web-application-development'
@@ -56,6 +57,11 @@ const MobileAppDevelopmentRoute = MobileAppDevelopmentRouteImport.update({
   path: '/mobile-app-development',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PortfolioRoute = PortfolioRouteImport.update({
+  id: '/portfolio',
+  path: '/portfolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SaasDevelopmentRoute = SaasDevelopmentRouteImport.update({
   id: '/saas-development',
   path: '/saas-development',
@@ -81,6 +87,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/custom-software-development': typeof CustomSoftwareDevelopmentRoute
   '/mobile-app-development': typeof MobileAppDevelopmentRoute
+  '/portfolio': typeof PortfolioRoute
   '/saas-development': typeof SaasDevelopmentRoute
   '/schedule': typeof ScheduleRoute
   '/web-application-development': typeof WebApplicationDevelopmentRoute
@@ -93,6 +100,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/custom-software-development': typeof CustomSoftwareDevelopmentRoute
   '/mobile-app-development': typeof MobileAppDevelopmentRoute
+  '/portfolio': typeof PortfolioRoute
   '/saas-development': typeof SaasDevelopmentRoute
   '/schedule': typeof ScheduleRoute
   '/web-application-development': typeof WebApplicationDevelopmentRoute
@@ -106,6 +114,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/custom-software-development': typeof CustomSoftwareDevelopmentRoute
   '/mobile-app-development': typeof MobileAppDevelopmentRoute
+  '/portfolio': typeof PortfolioRoute
   '/saas-development': typeof SaasDevelopmentRoute
   '/schedule': typeof ScheduleRoute
   '/web-application-development': typeof WebApplicationDevelopmentRoute
@@ -120,6 +129,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/custom-software-development'
     | '/mobile-app-development'
+    | '/portfolio'
     | '/saas-development'
     | '/schedule'
     | '/web-application-development'
@@ -132,6 +142,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/custom-software-development'
     | '/mobile-app-development'
+    | '/portfolio'
     | '/saas-development'
     | '/schedule'
     | '/web-application-development'
@@ -144,6 +155,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/custom-software-development'
     | '/mobile-app-development'
+    | '/portfolio'
     | '/saas-development'
     | '/schedule'
     | '/web-application-development'
@@ -157,6 +169,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   CustomSoftwareDevelopmentRoute: typeof CustomSoftwareDevelopmentRoute
   MobileAppDevelopmentRoute: typeof MobileAppDevelopmentRoute
+  PortfolioRoute: typeof PortfolioRoute
   SaasDevelopmentRoute: typeof SaasDevelopmentRoute
   ScheduleRoute: typeof ScheduleRoute
   WebApplicationDevelopmentRoute: typeof WebApplicationDevelopmentRoute
@@ -213,6 +226,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MobileAppDevelopmentRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/portfolio': {
+      id: '/portfolio'
+      path: '/portfolio'
+      fullPath: '/portfolio'
+      preLoaderRoute: typeof PortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/saas-development': {
       id: '/saas-development'
       path: '/saas-development'
@@ -245,6 +265,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   CustomSoftwareDevelopmentRoute: CustomSoftwareDevelopmentRoute,
   MobileAppDevelopmentRoute: MobileAppDevelopmentRoute,
+  PortfolioRoute: PortfolioRoute,
   SaasDevelopmentRoute: SaasDevelopmentRoute,
   ScheduleRoute: ScheduleRoute,
   WebApplicationDevelopmentRoute: WebApplicationDevelopmentRoute,

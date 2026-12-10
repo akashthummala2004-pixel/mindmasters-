@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { LayoutGrid, Info, Mail, type LucideIcon } from "lucide-react";
+import { LayoutGrid, Briefcase, Info, Mail, type LucideIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "@tanstack/react-router";
 
@@ -14,9 +14,10 @@ type Tab = {
 };
 
 const tabs: Tab[] = [
-  { id: "services", label: "Services", icon: LayoutGrid, to: "/", hash: "process" },
-  { id: "about",    label: "About us", icon: Info,       to: "/about" },
-  { id: "contact",  label: "Contact",  icon: Mail,       to: "/contact" },
+  { id: "services",  label: "Services",  icon: LayoutGrid, to: "/", hash: "process" },
+  { id: "portfolio", label: "Portfolio", icon: Briefcase,  to: "/portfolio" },
+  { id: "about",     label: "About us",  icon: Info,       to: "/about" },
+  { id: "contact",   label: "Contact",   icon: Mail,       to: "/contact" },
 ];
 
 export function MobileBottomNav() {

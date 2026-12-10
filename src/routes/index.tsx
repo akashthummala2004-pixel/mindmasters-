@@ -6,8 +6,6 @@ import { MouseGlow } from "@/components/site/MouseGlow";
 import { AgencyHero } from "@/components/site/AgencyHero";
 import { HowItWorks } from "@/components/site/HowItWorks";
 import { ServicesProvided } from "@/components/site/ServicesProvided";
-import { BuildChooser } from "@/components/site/BuildChooser";
-import { DiscussCTA } from "@/components/site/DiscussCTA";
 import { FAQ } from "@/components/site/FAQ";
 import { Footer } from "@/components/site/Footer";
 import { WhatsAppButton } from "@/components/site/WhatsAppButton";
@@ -116,9 +114,7 @@ function Index() {
         <AgencyHero />
         <HowItWorks />
         <ServicesProvided />
-        <BuildChooser />
 
-        <DiscussCTA />
         <FAQ />
         <Footer />
         <WhatsAppButton />
